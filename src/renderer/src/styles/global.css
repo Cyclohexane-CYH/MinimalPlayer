@@ -1,0 +1,218 @@
+:root {
+  color-scheme: dark;
+  --bg: #0e0e11;
+  --bg-elev: #16161b;
+  --bg-hover: #1d1d24;
+  --bg-active: #26262f;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --text: #e9e9ee;
+  --text-dim: #9b9ba8;
+  --text-faint: #5d5d6b;
+  --accent: #38bdf8;
+  --accent-2: #7dd3fc;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 输入框允许选择/编辑文本 */
+input, textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb {
+  background: var(--bg-active);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover { background: #33333f; }
+::-webkit-scrollbar-track { background: transparent; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--bg-elev);
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 7px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.btn:hover { background: var(--bg-hover); color: var(--text); }
+.btn:active { background: var(--bg-active); }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.btn.icon { padding: 8px; border-radius: 50%; }
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: transparent;
+}
+.btn.primary:hover { background: #0ea5e9; }
+.btn.primary-round {
+  width: 38px; height: 38px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.btn.primary-round:hover { background: #0ea5e9; }
+.btn.active { color: var(--accent-2); border-color: var(--accent-soft); background: var(--accent-soft); }
+.btn.ghost { background: transparent; border-color: transparent; color: var(--text-dim); }
+.btn.ghost:hover { background: var(--bg-hover); color: var(--text); }
+
+.track-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.track-table thead th {
+  text-align: left;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0;
+  background: var(--bg);
+  z-index: 1;
+}
+.track-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background .12s;
+}
+.track-table tbody tr:hover { background: var(--bg-hover); }
+.track-table tbody tr.playing { background: var(--accent-soft); }
+.track-table tbody tr.playing td:first-child { color: var(--accent-2); }
+.track-table td { padding: 9px 10px; color: var(--text-dim); }
+.track-table td.title { color: var(--text); }
+.track-table td.idx { color: var(--text-faint); width: 44px; }
+
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--bg-active);
+  outline: none;
+  cursor: pointer;
+}
+input[type='range'].progress {
+  background: linear-gradient(
+    to right,
+    var(--accent) 0%,
+    var(--accent) var(--p, 0%),
+    var(--bg-active) var(--p, 0%),
+    var(--bg-active) 100%
+  );
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #bae6fd;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+  opacity: 0;
+  transition: opacity .15s;
+}
+input[type='range']:hover::-webkit-slider-thumb,
+input[type='range']:active::-webkit-slider-thumb { opacity: 1; }
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--bg-elev);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239b9ba8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  padding: 6px 24px 6px 10px;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 12px;
+  cursor: pointer;
+  outline: none;
+}
+select:hover { background-color: var(--bg-hover); color: var(--text); }
+select option { background: var(--bg-elev); color: var(--text); }
+
+.input {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 9px 12px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color .15s;
+}
+.input:focus { border-color: var(--accent); }
+.input::placeholder { color: var(--text-faint); }
+
+input[type='color'] {
+  width: 36px; height: 26px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-elev);
+  cursor: pointer;
+}
+input[type='checkbox'] {
+  accent-color: var(--accent);
+  width: 14px; height: 14px;
+  cursor: pointer;
+}
+
+.panel {
+  position: absolute;
+  right: 16px;
+  bottom: calc(100% + 10px);
+  width: 288px;
+  padding: 14px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.panel-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+.panel .row { display: flex; align-items: center; gap: 8px; }
+.panel .row > span:first-child {
+  width: 82px; flex-shrink: 0; color: var(--text-dim);
+}
+.panel .row input[type='range'] { flex: 1; }
+.panel .row .val {
+  width: 42px; text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--text); font-size: 11px;
+}
+.panel .row select { flex: 1; }
